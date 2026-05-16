@@ -60,9 +60,9 @@ export interface TimerConfig {
 }
 
 export const DEFAULT_CONFIG: TimerConfig = {
-  rounds: 25, // 5 exercises × 5 circuits = 25 total rounds
-  workTime: 40,
-  restTime: 20,
+  rounds: 25,   // 1 round = 1 exercise interval
+  workTime: 40, // 10s – 300s (5min)
+  restTime: 20, // 10s – 120s (2min)
   warningTime: 10,
   noVocalCues: false,
   louderRoundChange: true,
