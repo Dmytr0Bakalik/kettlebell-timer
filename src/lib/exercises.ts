@@ -60,7 +60,7 @@ export interface TimerConfig {
 }
 
 export const DEFAULT_CONFIG: TimerConfig = {
-  rounds: 5,
+  rounds: 25, // 5 exercises × 5 circuits = 25 total rounds
   workTime: 40,
   restTime: 20,
   warningTime: 10,
@@ -69,8 +69,8 @@ export const DEFAULT_CONFIG: TimerConfig = {
 };
 
 export function getTotalTime(config: TimerConfig): number {
-  const totalIntervals = config.rounds * EXERCISES.length;
-  return totalIntervals * config.workTime + (totalIntervals - 1) * config.restTime;
+  // rounds IS the total number of intervals (1 round = 1 exercise interval)
+  return config.rounds * config.workTime + (config.rounds - 1) * config.restTime;
 }
 
 export function formatTime(seconds: number): string {
@@ -91,7 +91,8 @@ export interface TimerState {
 }
 
 export function calculateTimerState(elapsedMs: number, config: TimerConfig): TimerState {
-  const totalIntervals = config.rounds * EXERCISES.length;
+  // rounds = total number of individual intervals (1 round = 1 exercise)
+  const totalIntervals = config.rounds;
   const { workTime, restTime } = config;
   let remaining = elapsedMs / 1000;
 
@@ -127,7 +128,7 @@ export function calculateTimerState(elapsedMs: number, config: TimerConfig): Tim
     phase: 'complete',
     intervalIndex: totalIntervals - 1,
     exerciseIndex: (totalIntervals - 1) % EXERCISES.length,
-    circuitNumber: config.rounds,
+    circuitNumber: Math.floor((totalIntervals - 1) / EXERCISES.length) + 1,
     timeRemaining: 0,
     totalIntervals,
   };

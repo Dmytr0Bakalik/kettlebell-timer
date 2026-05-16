@@ -19,7 +19,8 @@ function formatWorkTime(s: number) {
 export default function TimerSetup({ config, onChange, onStart }: Props) {
   const set = (patch: Partial<TimerConfig>) => onChange({ ...config, ...patch });
   const totalSec = getTotalTime(config);
-  const totalIntervals = config.rounds * 5;
+  const circuitsCount = Math.floor(config.rounds / 5);
+  const extraRounds = config.rounds % 5;
 
   return (
     <div className="flex flex-col min-h-screen pb-24 animate-slide-up">
@@ -46,10 +47,16 @@ export default function TimerSetup({ config, onChange, onStart }: Props) {
           label="Rounds"
           value={config.rounds}
           min={1}
-          max={10}
-          display={`${config.rounds} round${config.rounds > 1 ? 's' : ''} (${totalIntervals} intervals)`}
+          max={100}
+          display={`${config.rounds} rounds`}
           onChange={(v) => set({ rounds: v })}
         />
+        <div className="flex gap-2 mt-1 mb-2">
+          <span className="text-xs text-purple-400 font-semibold">
+            {circuitsCount > 0 ? `${circuitsCount} full circuit${circuitsCount > 1 ? 's' : ''}` : ''}
+            {extraRounds > 0 ? `${circuitsCount > 0 ? ' + ' : ''}${extraRounds} extra round${extraRounds > 1 ? 's' : ''}` : ''}
+          </span>
+        </div>
         <div className="h-px bg-[#3D2460] my-1" />
         <SliderRow
           id="slider-work"

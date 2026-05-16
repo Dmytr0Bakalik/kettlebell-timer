@@ -55,7 +55,7 @@ export default function ActiveWorkout({ config, timerState, runState, onPause, o
         </button>
         <div className="text-center">
           <p className="text-xs text-gray-400 font-semibold uppercase tracking-widest">
-            Round {timerState?.circuitNumber ?? 1} / {config.rounds}
+            Round {timerState ? timerState.intervalIndex + 1 : 1} / {config.rounds}
           </p>
           <p className="text-sm font-bold" style={{ color: phaseColor }}>
             {isComplete ? '🎉 Complete!' : isWork ? 'Work' : 'Rest'}
@@ -63,7 +63,7 @@ export default function ActiveWorkout({ config, timerState, runState, onPause, o
         </div>
         <div className="w-10 h-10 rounded-full bg-[#2D1B4E] flex items-center justify-center border border-[#3D2460]">
           <span className="text-xs font-bold text-purple-400">
-            {timerState ? `${timerState.intervalIndex + 1}/${timerState.totalIntervals}` : '–'}
+            Ex {timerState ? timerState.exerciseIndex + 1 : 1}/5
           </span>
         </div>
       </div>
